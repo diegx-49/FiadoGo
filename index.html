@@ -20,485 +20,337 @@
             --text-muted: #94A3B8;
             --border-color: rgba(255, 255, 255, 0.08);
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: var(--text-white); line-height: 1.6; overflow-x: hidden; }
+        header { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; color: var(--text-white); text-decoration: none; cursor: pointer; user-select: none; }
+        .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary-teal), var(--whatsapp-green)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800; color: #0F172A; }
+        .nav-links { display: flex; gap: 28px; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text-white); }
+        .btn-nav { background-color: var(--primary-teal); color: var(--text-white) !important; padding: 10px 18px; border-radius: 8px; font-weight: 600 !important; transition: background 0.2s !important; }
+        .btn-nav:hover { background-color: var(--primary-teal-light); }
+        .hero { padding: 70px 0 90px; position: relative; }
+        .hero::before { content: ''; position: absolute; top: -100px; right: 10%; width: 420px; height: 420px; background: radial-gradient(circle, rgba(43, 135, 137, 0.25) 0%, rgba(15, 23, 42, 0) 70%); z-index: -1; pointer-events: none; }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 50px; align-items: center; }
+        .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(43, 135, 137, 0.18); border: 1px solid rgba(43, 135, 137, 0.45); color: #6EE7B7; padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 22px; }
+        .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.3rem); font-weight: 800; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em; }
+        .hero h1 span { color: var(--whatsapp-green); }
+        .hero p { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 32px; max-width: 540px; }
+        .cta-group { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+        .btn-download { display: inline-flex; align-items: center; gap: 12px; background-color: var(--whatsapp-green); color: #062814; font-weight: 800; font-size: 1.05rem; padding: 16px 28px; border-radius: 12px; text-decoration: none; box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4); transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s; cursor: pointer; border: none; }
+        .btn-download:hover { background-color: var(--whatsapp-green-hover); transform: translateY(-2px); box-shadow: 0 14px 30px -5px rgba(37, 211, 102, 0.5); }
+        .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background-color: var(--bg-card); color: var(--text-white); font-weight: 600; font-size: 1rem; padding: 16px 24px; border-radius: 12px; text-decoration: none; border: 1px solid var(--border-color); transition: background 0.2s; }
+        .btn-secondary:hover { background-color: var(--bg-card-hover); }
+        .apk-meta { margin-top: 16px; display: flex; gap: 20px; font-size: 0.85rem; color: var(--text-muted); flex-wrap: wrap; }
+        .apk-meta span { display: flex; align-items: center; gap: 6px; }
+        .phone-wrapper { display: flex; justify-content: center; }
+        .phone-mockup { width: 300px; background: #131C31; border: 6px solid #2A3855; border-radius: 36px; padding: 18px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.05); position: relative; }
+        .phone-notch { width: 110px; height: 18px; background: #2A3855; border-radius: 0 0 12px 12px; margin: -18px auto 16px; }
+        .app-header { background: var(--primary-teal); padding: 16px; border-radius: 16px; margin-bottom: 14px; }
+        .app-header small { font-size: 0.75rem; opacity: 0.9; display: block; }
+        .app-header strong { font-size: 1.45rem; font-weight: 800; }
+        .client-card { background: var(--bg-card); padding: 12px 14px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); }
+        .client-info h4 { font-size: 0.9rem; font-weight: 700; }
+        .client-info span { font-size: 0.75rem; color: var(--text-muted); }
+        .client-debt { text-align: right; }
+        .client-debt .amount { display: block; font-weight: 700; font-size: 0.9rem; color: #F87171; }
+        .client-debt .wa-tag { display: inline-block; margin-top: 4px; background: rgba(37, 211, 102, 0.15); color: var(--whatsapp-green); font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+        .features { padding: 80px 0; background: rgba(30, 41, 59, 0.35); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .section-title { text-align: center; max-width: 650px; margin: 0 auto 54px; }
+        .section-title h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 12px; }
+        .section-title p { color: var(--text-muted); font-size: 1.05rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 28px; transition: transform 0.25s, border-color 0.25s; }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--primary-teal); }
+        .feature-icon { width: 52px; height: 52px; background: rgba(43, 135, 137, 0.2); border: 1px solid rgba(43, 135, 137, 0.4); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 10px; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+        .install-section { padding: 85px 0; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 48px; }
+        .step-card { background: var(--bg-card); border-radius: 16px; padding: 26px; border: 1px solid var(--border-color); position: relative; }
+        .step-number { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--primary-teal); color: var(--text-white); font-weight: 800; border-radius: 50%; margin-bottom: 14px; }
+        .step-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .step-card p { color: var(--text-muted); font-size: 0.93rem; }
+        .cta-banner { background: linear-gradient(135deg, var(--primary-teal) 0%, #1B5E60 100%); border-radius: 24px; padding: 48px 32px; text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35); }
+        .cta-banner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+        .cta-banner p { max-width: 560px; margin: 0 auto 28px; color: rgba(255, 255, 255, 0.9); font-size: 1.05rem; }
+        footer { border-top: 1px solid var(--border-color); padding: 32px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+        .toast { position: fixed; bottom: 24px; right: 24px; background: var(--bg-card); border-left: 4px solid var(--whatsapp-green); color: var(--text-white); padding: 16px 20px; border-radius: 10px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); display: none; align-items: center; gap: 12px; z-index: 999; max-width: 340px; animation: slideUp 0.3s ease; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @media (max-width: 860px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero p { margin-left: auto; margin-right: auto; }
+            .cta-group, .apk-meta { justify-content: center; }
+            .nav-links a:not(.btn-nav) { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-content">
+            <div id="logoTrigger" class="logo" title="FiadoGo">
+                <div class="logo-icon">F</div>
+                <span>FiadoGo</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#beneficios">Beneficios</a>
+                <a href="#instalar">Cómo instalar</a>
+                <a href="FiadoGo.apk" download="FiadoGo.apk" class="btn-nav js-apk-link" onclick="notificarDescarga()">Descargar App</a>
+            </nav>
+        </div>
+    </header>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">✓ Aplicación oficial para Android</div>
+                <h1>Controla los fiados de tu negocio <span>sin usar cuaderno</span></h1>
+                <p>La aplicación fácil y rápida para llevar el control total de los fiados, abonos y cuentas pendientes de tu negocio o tienda directamente desde tu celular.</p>
+                <div class="cta-group">
+                    <a href="FiadoGo.apk" download="FiadoGo.apk" class="btn-download js-apk-link" onclick="notificarDescarga()">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span id="heroDownloadLabel">Descargar FiadoGo (.APK)</span>
+                    </a>
+                    <a href="#instalar" class="btn-secondary">¿Cómo se instala?</a>
+                </div>
+                <div class="apk-meta">
+                    <span>🛡️ 100% Segura y sin anuncios</span>
+                    <span>⚡ Funciona sin internet</span>
+                    <span id="versionBadge"></span>
+                </div>
+            </div>
+
+            <div class="phone-wrapper">
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="app-header">
+                        <small>Total por cobrar hoy</small>
+                        <strong>$ 485.000</strong>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-info">
+                            <h4>Carlos Mendoza</h4>
+                            <span>Último abono: Ayer</span>
+                        </div>
+                        <div class="client-debt">
+                            <span class="amount">$ 120.000</span>
+                            <span class="wa-tag">💬 Cobrar PDF</span>
+                        </div>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-info">
+                            <h4>Marta Ramírez</h4>
+                            <span>Fiado: Hoy, 10:30 AM</span>
+                        </div>
+                        <div class="client-debt">
+                            <span class="amount">$ 85.000</span>
+                            <span class="wa-tag">💬 Cobrar PDF</span>
+                        </div>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-info">
+                            <h4>Tienda El Progreso</h4>
+                            <span>Cuenta al día</span>
+                        </div>
+                        <div class="client-debt">
+                            <span class="amount" style="color: #25D366;">$ 280.000</span>
+                            <span class="wa-tag">💬 Cobrar PDF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Todo lo que tu tienda necesita en un solo lugar</h2>
+                <p>Diseñada para que cualquier tendero o comerciante registre ventas y abonos en segundos, sin complicaciones.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Adiós al Cuaderno</h3>
+                    <p>Lleva el saldo exacto y el historial detallado de cada cliente en tu celular. Olvídate de hojas perdidas o cuentas mal sumadas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Cobro por WhatsApp en 1 Clic</h3>
+                    <p>Envía comprobantes y estados de cuenta en PDF directamente por WhatsApp con un solo toque para cobrar con total claridad.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Respaldos Seguros en tu Teléfono</h3>
+                    <p>Guarda copias de seguridad automáticas que no se pierden aunque desinstales la app o cambies de teléfono.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Recordatorios Diarios con Sonido</h3>
+                    <p>Programa alertas a la hora que quieras para que no se te olvide cobrar ninguna cuenta pendiente durante el día.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="instalar" class="install-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Instala FiadoGo en menos de 1 minuto</h2>
+                <p>Al descargar la aplicación directamente desde nuestra web oficial, sigue estos 3 sencillos pasos en tu Android:</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Descarga el archivo</h3>
+                    <p>Presiona el botón verde <strong>"Descargar FiadoGo (.APK)"</strong>. Si tu navegador pregunta si deseas descargar el archivo, confirma tocando en <em>Descargar de todos modos</em>.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Permite la instalación</h3>
+                    <p>Abre el archivo <strong>FiadoGo.apk</strong> desde tus notificaciones o la carpeta Descargas. Si Android lo solicita, activa la opción <em>"Permitir desde esta fuente"</em>.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>¡Listo para usar!</h3>
+                    <p>Toca en <strong>Instalar</strong> y abre FiadoGo. Ya puedes empezar a registrar tus clientes, fiados y abonos al instante.</p>
+                </div>
+            </div>
+            <div class="cta-banner">
+                <h2>Empieza hoy mismo a ordenar las cuentas de tu negocio</h2>
+                <p>Descarga FiadoGo gratis en tu celular Android y mantén el control total de tu dinero.</p>
+                <a href="FiadoGo.apk" download="FiadoGo.apk" class="btn-download js-apk-link" onclick="notificarDescarga()">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Descargar FiadoGo.apk Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 FiadoGo. Todos los derechos reservados. Control inteligente de fiados y abonos.</p>
+        </div>
+    </footer>
+
+    <div id="downloadToast" class="toast">
+        <span style="font-size: 1.4rem;">✅</span>
+        <div>
+            <strong>¡Descarga iniciada!</strong>
+            <div style="font-size: 0.85rem; color: #CBD5E1;">Revisa tus notificaciones para abrir <b>FiadoGo.apk</b> e instalarla.</div>
+        </div>
+    </div>
+
+    <div id="adminBackdrop" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;z-index:2000">
+        <div style="background:#1E293B;border:1px solid rgba(43,135,137,.45);border-radius:20px;width:100%;max-width:460px;padding:26px;color:#fff;font-family:inherit">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                <h3 style="font-size:1.15rem;font-weight:800">Subir Nueva Versión (.APK)</h3>
+                <button type="button" id="closeAdminBtn" style="background:none;border:none;color:#94A3B8;font-size:1.5rem;cursor:pointer">&times;</button>
+            </div>
+            <label style="display:block;font-size:.85rem;color:#94A3B8;margin-bottom:4px">Token de GitHub (SubirAPK)</label>
+            <input type="password" id="ghTokenInput" placeholder="github_pat_..." style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F172A;color:#fff;margin-bottom:12px">
+            <label style="display:block;font-size:.85rem;color:#94A3B8;margin-bottom:4px">Versión (ej. v1.0.1)</label>
+            <input type="text" id="versionTagInput" value="v1.0.1" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F172A;color:#fff;margin-bottom:12px">
+            <label style="display:block;font-size:.85rem;color:#94A3B8;margin-bottom:4px">Archivo FiadoGo.apk</label>
+            <input type="file" id="apkFileInput" accept=".apk" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F172A;color:#fff;margin-bottom:14px">
+            <button type="button" id="publishApkBtn" style="width:100%;padding:13px;border:none;border-radius:10px;background:#25D366;color:#062814;font-weight:800;font-size:1rem;cursor:pointer">Publicar APK en GitHub</button>
+            <div id="adminStatus" style="margin-top:12px;font-size:.85rem"></div>
+        </div>
+    </div>
+
+    <script>
+        const REPO_OWNER = "diegx-49";
+        const REPO_NAME = "FiadoGo";
+
+        function notificarDescarga() {
+            const toast = document.getElementById('downloadToast');
+            toast.style.display = 'flex';
+            setTimeout(() => { toast.style.display = 'none'; }, 6000);
         }
 
-        html {
-            scroll-behavior: smooth;
+        let clicks = 0, timer = null;
+        const backdrop = document.getElementById('adminBackdrop');
+        const tokenInput = document.getElementById('ghTokenInput');
+        const statusEl = document.getElementById('adminStatus');
+
+        function abrirAdmin() {
+            const saved = localStorage.getItem('fiadogo_gh_token');
+            if (saved) tokenInput.value = saved;
+            backdrop.style.display = 'flex';
         }
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-white);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+        document.getElementById('logoTrigger').addEventListener('click', (e) => {
+            e.preventDefault();
+            clicks++;
+            clearTimeout(timer);
+            if (clicks >= 5) { clicks = 0; abrirAdmin(); }
+            else timer = setTimeout(() => clicks = 0, 1500);
+        });
 
-        /* Navbar */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-        }
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); abrirAdmin(); }
+        });
 
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        document.getElementById('closeAdminBtn').onclick = () => backdrop.style.display = 'none';
 
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 72px;
+        async function actualizarEnlacesApk() {
+            try {
+                const r = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`);
+                if (!r.ok) return;
+                const rel = await r.json();
+                const apk = (rel.assets || []).find(a => a.name.toLowerCase().endsWith('.apk'));
+                if (apk) {
+                    document.querySelectorAll('.js-apk-link').forEach(a => {
+                        a.href = apk.browser_download_url;
+                        a.setAttribute('download', apk.name);
+                    });
+                    const sizeMB = (apk.size / (1024 * 1024)).toFixed(1);
+                    document.getElementById('heroDownloadLabel').textContent = `Descargar FiadoGo (${rel.tag_name})`;
+                    document.getElementById('versionBadge').textContent = `📦 Versión ${rel.tag_name} (${sizeMB} MB)`;
+                }
+            } catch (e) {}
         }
+        actualizarEnlacesApk();
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--text-white);
-            text-decoration: none;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .logo-icon {
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, var(--primary-teal), var(--whatsapp-green));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #0F172A;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-white);
-        }
-
-        .btn-nav {
-            background-color: var(--primary-teal);
-            color: var(--text-white) !important;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 600 !important;
-            transition: background 0.2s !important;
-        }
-
-        .btn-nav:hover {
-            background-color: var(--primary-teal-light);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 70px 0 90px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: 10%;
-            width: 420px;
-            height: 420px;
-            background: radial-gradient(circle, rgba(43, 135, 137, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(43, 135, 137, 0.18);
-            border: 1px solid rgba(43, 135, 137, 0.45);
-            color: #6EE7B7;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.2rem, 4.5vw, 3.3rem);
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 20px;
-            letter-spacing: -0.02em;
-        }
-
-        .hero h1 span {
-            color: var(--whatsapp-green);
-        }
-
-        .hero p {
-            font-size: 1.12rem;
-            color: var(--text-muted);
-            margin-bottom: 32px;
-            max-width: 540px;
-        }
-
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .btn-download {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background-color: var(--whatsapp-green);
-            color: #062814;
-            font-weight: 800;
-            font-size: 1.05rem;
-            padding: 16px 28px;
-            border-radius: 12px;
-            text-decoration: none;
-            box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4);
-            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-download:hover {
-            background-color: var(--whatsapp-green-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px -5px rgba(37, 211, 102, 0.5);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--bg-card);
-            color: var(--text-white);
-            font-weight: 600;
-            font-size: 1rem;
-            padding: 16px 24px;
-            border-radius: 12px;
-            text-decoration: none;
-            border: 1px solid var(--border-color);
-            transition: background 0.2s;
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--bg-card-hover);
-        }
-
-        .apk-meta {
-            margin-top: 16px;
-            display: flex;
-            gap: 20px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            flex-wrap: wrap;
-        }
-
-        .apk-meta span {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* Phone Mockup */
-        .phone-wrapper {
-            display: flex;
-            justify-content: center;
-        }
-
-        .phone-mockup {
-            width: 300px;
-            background: #131C31;
-            border: 6px solid #2A3855;
-            border-radius: 36px;
-            padding: 18px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.05);
-            position: relative;
-        }
-
-        .phone-notch {
-            width: 110px;
-            height: 18px;
-            background: #2A3855;
-            border-radius: 0 0 12px 12px;
-            margin: -18px auto 16px;
-        }
-
-        .app-header {
-            background: var(--primary-teal);
-            padding: 16px;
-            border-radius: 16px;
-            margin-bottom: 14px;
-        }
-
-        .app-header small {
-            font-size: 0.75rem;
-            opacity: 0.9;
-            display: block;
-        }
-
-        .app-header strong {
-            font-size: 1.45rem;
-            font-weight: 800;
-        }
-
-        .client-card {
-            background: var(--bg-card);
-            padding: 12px 14px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid var(--border-color);
-        }
-
-        .client-info h4 {
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .client-info span {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .client-debt {
-            text-align: right;
-        }
-
-        .client-debt .amount {
-            display: block;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: #F87171;
-        }
-
-        .client-debt .wa-tag {
-            display: inline-block;
-            margin-top: 4px;
-            background: rgba(37, 211, 102, 0.15);
-            color: var(--whatsapp-green);
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 6px;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 0;
-            background: rgba(30, 41, 59, 0.35);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .section-title {
-            text-align: center;
-            max-width: 650px;
-            margin: 0 auto 54px;
-        }
-
-        .section-title h2 {
-            font-size: clamp(1.8rem, 3vw, 2.4rem);
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-
-        .section-title p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 28px;
-            transition: transform 0.25s, border-color 0.25s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-teal);
-        }
-
-        .feature-icon {
-            width: 52px;
-            height: 52px;
-            background: rgba(43, 135, 137, 0.2);
-            border: 1px solid rgba(43, 135, 137, 0.4);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.18rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .feature-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Installation Guide */
-        .install-section {
-            padding: 85px 0;
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-bottom: 48px;
-        }
-
-        .step-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 26px;
-            border: 1px solid var(--border-color);
-            position: relative;
-        }
-
-        .step-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            background: var(--primary-teal);
-            color: var(--text-white);
-            font-weight: 800;
-            border-radius: 50%;
-            margin-bottom: 14px;
-        }
-
-        .step-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-        }
-
-        .step-card p {
-            color: var(--text-muted);
-            font-size: 0.93rem;
-        }
-
-        /* Bottom Banner */
-        .cta-banner {
-            background: linear-gradient(135deg, var(--primary-teal) 0%, #1B5E60 100%);
-            border-radius: 24px;
-            padding: 48px 32px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .cta-banner h2 {
-            font-size: clamp(1.6rem, 3vw, 2.2rem);
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-
-        .cta-banner p {
-            max-width: 560px;
-            margin: 0 auto 28px;
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.05rem;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding: 32px 0;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: var(--bg-card);
-            border-left: 4px solid var(--whatsapp-green);
-            color: var(--text-white);
-            padding: 16px 20px;
-            border-radius: 10px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            display: none;
-            align-items: center;
-            gap: 12px;
-            z-index: 999;
-            max-width: 340px;
-            animation: slideUp 0.3s ease;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Modal Panel de Control (Oculto) */
-        .admin-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(6px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 2000;
+        document.getElementById('publishApkBtn').onclick = async function() {
+            const token = tokenInput.value.trim();
+            const tag = document.getElementById('versionTagInput').value.trim();
+            const file = document.getElementById('apkFileInput').files[0];
+            if (!token || !tag || !file) { statusEl.style.color = '#FCA5A5'; statusEl.textContent = 'Completa token, versión y archivo .apk'; return; }
+            localStorage.setItem('fiadogo_gh_token', token);
+            this.disabled = true;
+            statusEl.style.color = '#6EE7B7';
+            statusEl.textContent = 'Subiendo APK a GitHub...';
+            try {
+                const r1 = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tag_name: tag, name: `FiadoGo ${tag}`, draft: false, prerelease: false })
+                });
+                const d1 = await r1.json();
+                if (!r1.ok) throw new Error(d1.message || 'Error al crear versión');
+                const upUrl = d1.upload_url.replace('{?name,label}', `?name=${encodeURIComponent(file.name)}`);
+                const r2 = await fetch(upUrl, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/vnd.android.package-archive' },
+                    body: file
+                });
+                const d2 = await r2.json();
+                if (!r2.ok) throw new Error(d2.message || 'Error al subir el APK');
+                statusEl.style.color = '#86EFAC';
+                statusEl.textContent = '¡APK publicado correctamente!';
+                actualizarEnlacesApk();
+            } catch (err) {
+                statusEl.style.color = '#FCA5A5';
+                statusEl.textContent = 'Error: ' + err.message;
+            } finally {
+                this.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>
